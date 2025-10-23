@@ -152,17 +152,6 @@ class SchemaOrg:
     def instructions(self):
         instructions = self.data.get("recipeInstructions") or ""
 
-        if isinstance(instructions, list):
-            instructions_gist = []
-            for schema_instruction_item in instructions:
-                instructions_gist += self._extract_howto_instructions_text(
-                    schema_instruction_item
-                )
-
-            return "\n".join(
-                normalize_string(instruction) for instruction in instructions_gist
-            )
-
         return instructions
 
     def ratings(self):
