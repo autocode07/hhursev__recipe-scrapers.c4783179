@@ -84,26 +84,6 @@ class SchemaOrg:
         recipe_yield = str(yield_data)
         return get_yields(recipe_yield)
 
-    def image(self):
-        image = self.data.get("image")
-
-        if image is None:
-            raise SchemaOrgException("Image not found in SchemaOrg")
-
-        if isinstance(image, list):
-            # Could contain a dict
-            image = image[0]
-
-        if isinstance(image, dict):
-            image = image.get("url")
-
-        if "http://" not in image and "https://" not in image:
-            # some sites give image path relative to the domain
-            # in cases like this handle image url with class methods or og link
-            image = ""
-
-        return image
-
     def ingredients(self):
         ingredients = (
             self.data.get("recipeIngredient") or self.data.get("ingredients") or []
