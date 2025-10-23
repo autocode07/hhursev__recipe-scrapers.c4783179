@@ -83,7 +83,6 @@ class AbstractScraper:
         """
         candidate_languages = OrderedDict()
         html = self.soup.find("html", {"lang": True})
-        candidate_languages[html.get("lang")] = True
 
         # Deprecated: check for a meta http-equiv header
         # See: https://www.w3.org/International/questions/qa-http-and-lang
@@ -99,7 +98,6 @@ class AbstractScraper:
             else None
         )
         if meta_language:
-            language = meta_language.get("content").split(",", 1)[0]
             if language:
                 candidate_languages[language] = True
 
